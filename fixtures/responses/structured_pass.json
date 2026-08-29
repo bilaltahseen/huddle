@@ -1,0 +1,194 @@
+{
+  "id": "v1_Chc1Qm1TYXBPekVxZWd2ZElQMHNyZm1RdxIXNUJtU2FwT3pFcWVndmRJUDBzcmZtUXc",
+  "status": "completed",
+  "usage": {
+    "total_tokens": 139,
+    "total_input_tokens": 139,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 1
+      },
+      {
+        "modality": "audio",
+        "tokens": 138
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 0,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "raw_prompt_token": 218
+  },
+  "created": "2026-08-28T23:29:40Z",
+  "updated": "2026-08-28T23:29:40Z",
+  "service_tier": "standard",
+  "steps": [
+    {
+      "content": [
+        {
+          "text": "Okay, so let's meet Tuesday, no, Wednesday at four. Bilal, can you send the draft before then?",
+          "annotations": [
+            {
+              "start_index": 0,
+              "end_index": 5,
+              "text": "Okay,",
+              "start_offset": "0s",
+              "end_offset": "0.400s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 6,
+              "end_index": 8,
+              "text": "so",
+              "start_offset": "0.400s",
+              "end_offset": "0.700s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 9,
+              "end_index": 14,
+              "text": "let's",
+              "start_offset": "0.700s",
+              "end_offset": "0.900s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 15,
+              "end_index": 19,
+              "text": "meet",
+              "start_offset": "0.900s",
+              "end_offset": "1.100s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 20,
+              "end_index": 28,
+              "text": "Tuesday,",
+              "start_offset": "1.100s",
+              "end_offset": "1.500s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 29,
+              "end_index": 32,
+              "text": "no,",
+              "start_offset": "1.500s",
+              "end_offset": "1.800s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 33,
+              "end_index": 42,
+              "text": "Wednesday",
+              "start_offset": "1.800s",
+              "end_offset": "2.400s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 43,
+              "end_index": 45,
+              "text": "at",
+              "start_offset": "2.400s",
+              "end_offset": "2.600s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 46,
+              "end_index": 51,
+              "text": "four.",
+              "start_offset": "2.600s",
+              "end_offset": "3s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 52,
+              "end_index": 58,
+              "text": "Bilal,",
+              "start_offset": "3.200s",
+              "end_offset": "3.700s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 59,
+              "end_index": 62,
+              "text": "can",
+              "start_offset": "4s",
+              "end_offset": "4.200s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 63,
+              "end_index": 66,
+              "text": "you",
+              "start_offset": "4.200s",
+              "end_offset": "4.300s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 67,
+              "end_index": 71,
+              "text": "send",
+              "start_offset": "4.300s",
+              "end_offset": "4.500s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 72,
+              "end_index": 75,
+              "text": "the",
+              "start_offset": "4.500s",
+              "end_offset": "4.600s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 76,
+              "end_index": 81,
+              "text": "draft",
+              "start_offset": "4.600s",
+              "end_offset": "4.900s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 82,
+              "end_index": 88,
+              "text": "before",
+              "start_offset": "4.900s",
+              "end_offset": "5.200s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            },
+            {
+              "start_index": 89,
+              "end_index": 94,
+              "text": "then?",
+              "start_offset": "5.200s",
+              "end_offset": "5.400s",
+              "speaker": "spk:0",
+              "type": "word_info"
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "type": "model_output"
+    }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-transcribe"
+}

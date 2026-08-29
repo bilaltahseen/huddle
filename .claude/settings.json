@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/dev.sh stop",
+            "timeout": 30,
+            "statusMessage": "Stopping dev servers"
+          }
+        ]
+      }
+    ]
+  }
+}

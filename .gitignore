@@ -1,0 +1,37 @@
+# --- Secrets ---------------------------------------------------------------
+# .env holds a live GEMINI_API_KEY.
+.env
+.env.local
+.env.*.local
+
+# --- Other people's voices and words ---------------------------------------
+# Meeting audio, the SQLite database that holds its transcripts, the raw
+# provider responses, and the dev-server logs that echo server output. None of
+# this belongs in a repo.
+fixtures/audio/*
+!fixtures/audio/README.md
+data/
+docs/probe-output/
+.dev/
+
+# --- JavaScript ------------------------------------------------------------
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# --- Python ----------------------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# --- Tooling / local state -------------------------------------------------
+# Design DNA extracted from third-party sites, and superdesign session state.
+.superdesign/website/
+.superdesign/resume.json
+
+# --- OS --------------------------------------------------------------------
+.DS_Store

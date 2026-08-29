@@ -1,0 +1,562 @@
+/* Huddle — tokens from .superdesign/design-system.md.
+   Light is the default; dark is a real second theme, not an inversion band. */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f7f7f2;
+  --surface-sunk: #f1f0e9;
+  --ink: #0e0f0c;
+  --ink-body: #292929;
+  --ink-muted: #72726e;
+  --rule: #dedede;
+  --rule-strong: #c7c7c0;
+  --accent: #5b6f00;
+  --accent-soft: #b2c248;
+  --accent-wash: rgba(98, 90, 34, 0.06);
+  --warn: #8a5a00;
+
+  --font-display: 'Zilla Slab', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-data: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --gutter: 76px;
+  --measure: 68ch;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #17170f;
+    --surface: #1f1f17;
+    --surface-sunk: #26261c;
+    --ink: #fcfcf8;
+    --ink-body: #e2e2d8;
+    --ink-muted: #9e9e92;
+    --rule: #34342a;
+    --rule-strong: #44443a;
+    --accent: #b2c248;
+    --accent-soft: #5b6f00;
+    --accent-wash: rgba(178, 194, 72, 0.1);
+    --warn: #d9a441;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #17170f;
+  --surface: #1f1f17;
+  --surface-sunk: #26261c;
+  --ink: #fcfcf8;
+  --ink-body: #e2e2d8;
+  --ink-muted: #9e9e92;
+  --rule: #34342a;
+  --rule-strong: #44443a;
+  --accent: #b2c248;
+  --accent-soft: #5b6f00;
+  --accent-wash: rgba(178, 194, 72, 0.1);
+  --warn: #d9a441;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-body);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---- shell ---- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  /* Right padding reserves the lane the fixed theme toggle sits in, so topbar
+     actions never run underneath it. */
+  padding: 0 68px 0 24px;
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 20;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+}
+
+.topbar-divider { width: 1px; height: 20px; background: var(--rule); }
+
+.meeting-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  color: var(--ink);
+  margin: 0;
+}
+
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+.btn {
+  border-radius: 9999px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.btn-secondary { border: 1px solid var(--rule); color: var(--ink-body); }
+.btn-secondary:hover { background: var(--surface-sunk); }
+.btn-primary { background: var(--accent); color: #fcfcf8; }
+:root[data-theme='dark'] .btn-primary { color: #17170f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .btn-primary { color: #17170f; }
+}
+
+.icon-btn {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border-radius: 9999px;
+  color: var(--ink-muted);
+}
+.icon-btn:hover { background: var(--surface-sunk); color: var(--ink); }
+
+/* ---- layout ---- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 140px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .sidebar { order: -1; }
+}
+
+.meta {
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  padding-left: calc(var(--gutter) + 20px);
+}
+
+.tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--rule);
+  margin-left: calc(var(--gutter) + 20px);
+}
+
+.tab {
+  padding: 0 0 10px;
+  font-size: 14px;
+  color: var(--ink-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s var(--ease);
+}
+.tab:hover { color: var(--ink-body); }
+.tab[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--accent-soft); }
+
+.notice {
+  margin: 20px 0 8px calc(var(--gutter) + 20px);
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--warn);
+  font-size: 13px;
+  max-width: var(--measure);
+}
+
+/* ---- the time rule: the signature element ----
+   The rule is one continuous hairline at x = --gutter. Timestamps sit in the
+   gutter and stop 14px short of it, so the line never crosses a digit. */
+
+.transcript { position: relative; padding-top: 24px; }
+
+.transcript::before {
+  content: '';
+  position: absolute;
+  left: var(--gutter);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+
+.turn {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  align-items: start;
+  padding: 14px 0;
+  border: none;
+  background: none;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.15s var(--ease);
+}
+
+.turn:hover { background: var(--surface-sunk); }
+
+.turn-gutter {
+  position: relative;
+  padding-right: 16px;
+  text-align: right;
+  padding-top: 2px;
+  align-self: stretch;
+}
+
+/* The active turn is marked on the rule itself — a thickened accent segment —
+   never with a filled rectangle behind the text. Boxes read as cards. */
+.turn-rail {
+  position: absolute;
+  right: -1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: transparent;
+}
+.turn[data-active='true'] .turn-rail {
+  width: 2px;
+  right: -1px;
+  background: var(--accent);
+}
+
+.turn-time {
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  transition: color 0.15s var(--ease);
+}
+.turn[data-active='true'] .turn-time { color: var(--ink); }
+
+/* speaker tick — sits on the rule, differentiates by ink step, never by hue */
+.turn-tick {
+  position: absolute;
+  right: -1px;
+  top: 6px;
+  width: 3px;
+  height: 12px;
+  background: var(--rule-strong);
+}
+.turn-tick[data-speaker='1'] { opacity: 0.6; }
+.turn-tick[data-speaker='2'] { opacity: 0.35; }
+
+/* playhead — a filled dot riding the rule. The accent appears here, on the
+   primary button, and on the focus ring. Nowhere else. */
+.playhead {
+  position: absolute;
+  right: -4px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+.turn-body { padding-left: 20px; }
+
+.turn-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.rename {
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.turn:hover .rename, .rename:focus-visible { opacity: 1; }
+
+.turn-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: var(--measure);
+  color: var(--ink-muted);
+  transition: color 0.15s var(--ease);
+}
+.turn[data-active='true'] .turn-text { color: var(--ink); }
+.turn:hover .turn-text { color: var(--ink-body); }
+
+/* ---- clean read ---- */
+
+.clean-read { padding: 28px 0 0 calc(var(--gutter) + 20px); max-width: var(--measure); }
+.clean-read p { font-size: 16px; line-height: 1.6; color: var(--ink-body); margin: 0 0 20px; }
+.clean-read-note {
+  font-size: 13px;
+  color: var(--ink-muted);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---- sidebar ---- */
+
+.sidebar { position: sticky; top: 88px; }
+.sidebar h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+.recap-section { display: flex; gap: 10px; align-items: baseline; font-size: 14px; color: var(--ink-body); padding: 6px 0; }
+.recap-check { color: var(--accent); }
+
+.job {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.job-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--ink-muted); }
+.job-count { font-family: var(--font-data); font-size: 12px; font-variant-numeric: tabular-nums; }
+.job-bar { height: 1px; background: var(--rule); margin-top: 10px; }
+.job-fill { height: 1px; background: var(--accent); transition: width 0.3s var(--ease); }
+.job-step {
+  font-family: var(--font-data);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 10px;
+}
+
+/* ---- player ---- */
+
+.player {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+  z-index: 30;
+}
+
+.play-btn {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 9999px;
+  color: var(--accent);
+  flex: none;
+}
+
+.scrub { flex: 1; display: flex; align-items: center; gap: 14px; }
+.scrub-time { font-family: var(--font-data); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-muted); flex: none; }
+.scrub-track { flex: 1; height: 1px; background: var(--rule); position: relative; }
+.scrub-fill { position: absolute; left: 0; top: 0; height: 1px; background: var(--accent); }
+.scrub-dot { position: absolute; top: -4px; width: 9px; height: 9px; border-radius: 9999px; background: var(--accent); transform: translateX(-50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ---- library ---- */
+
+.library { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+
+.library-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  margin: 0 0 28px;
+}
+
+.dropzone {
+  border: 1px dashed var(--rule-strong);
+  border-radius: 4px;
+  padding: 40px 24px;
+  text-align: center;
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+}
+.dropzone[data-dragging='true'] { border-color: var(--accent); background: var(--accent-wash); }
+.dropzone-lead { font-family: var(--font-display); font-size: 20px; color: var(--ink); margin: 0 0 8px; }
+.dropzone-sub { font-size: 13px; color: var(--ink-muted); margin: 0 auto 20px; max-width: 46ch; line-height: 1.5; }
+
+.meeting-list { list-style: none; margin: 36px 0 0; padding: 0; }
+.meeting-list li { border-top: 1px solid var(--rule); }
+.meeting-list li:last-child { border-bottom: 1px solid var(--rule); }
+
+.meeting-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  align-items: baseline;
+  width: 100%;
+  padding: 14px 8px;
+  text-align: left;
+  transition: background 0.15s var(--ease);
+}
+.meeting-row:hover { background: var(--surface-sunk); }
+.meeting-row-title { font-size: 15px; color: var(--ink); }
+.meeting-row-meta { font-family: var(--font-data); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+
+.meeting-row-status {
+  font-family: var(--font-data);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.meeting-row-status[data-status='ready'] { color: var(--accent); }
+.meeting-row-status[data-status='failed'] { color: var(--warn); }
+
+/* ---- shared states ---- */
+
+.centered-state { display: grid; place-items: center; gap: 16px; min-height: 60vh; }
+.muted-text { color: var(--ink-muted); font-size: 14px; }
+.muted-text.small { font-size: 13px; }
+.error-text { color: var(--warn); font-size: 14px; margin: 16px 0; }
+
+.error-toast {
+  position: fixed;
+  bottom: 84px;
+  left: 24px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--warn);
+  font-size: 13px;
+  z-index: 40;
+}
+
+.btn-link {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+}
+.btn-link:hover { color: var(--accent); }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.tab:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.theme-toggle {
+  position: fixed;
+  top: 14px;
+  right: 24px;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 9999px;
+  color: var(--ink-muted);
+  z-index: 50;
+}
+.theme-toggle:hover { background: var(--surface-sunk); color: var(--ink); }
+
+.job-inline, .job-failed {
+  margin: 20px 0 20px calc(var(--gutter) + 20px);
+  max-width: var(--measure);
+}
+.job-inline .job-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-muted); }
+
+/* ---- recap ---- */
+
+.recap-summary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-body);
+  margin: 0 0 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.recap-section-block { margin-bottom: 24px; }
+.recap-section-block h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+  font-weight: 500;
+}
+
+.recap-list { list-style: none; margin: 0; padding: 0; }
+.recap-item {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-body);
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recap-attrs { display: flex; gap: 10px; align-items: baseline; }
+.recap-owner {
+  font-size: 12px;
+  color: var(--ink);
+}
+/* Unassigned is a real and common outcome — shown plainly, never as an error. */
+.recap-owner[data-unassigned='true'] { color: var(--ink-muted); font-style: italic; }
+.recap-due { font-family: var(--font-data); font-size: 11px; color: var(--ink-muted); }
+
+.cites { display: flex; gap: 4px; }
+.cite {
+  font-family: var(--font-data);
+  font-size: 10px;
+  line-height: 1;
+  width: 16px; height: 16px;
+  display: grid; place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 9999px;
+  color: var(--ink-muted);
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+.cite:hover { border-color: var(--accent); color: var(--accent); }
